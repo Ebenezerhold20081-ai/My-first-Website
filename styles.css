@@ -1,0 +1,295 @@
+/* ---------- Colors ---------- */
+:root {
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --text: #1d2433;
+  --muted: #5b6477;
+  --border: #d9dce3;
+  --accent: #2f5bea;
+  --accent-text: #ffffff;
+  --error: #b3261e;
+  --success: #1b6e3a;
+  --radius: 12px;
+  --gap: 1.5rem;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+
+/* Used when JavaScript sets data-theme="dark" on <html> (JS step comes later) */
+:root[data-theme="dark"] {
+  --bg: #14171f;
+  --surface: #1d212c;
+  --text: #eceef4;
+  --muted: #a3abbd;
+  --border: #343a4a;
+  --accent: #7b9bff;
+  --accent-text: #10131a;
+  --error: #ff8a80;
+  --success: #7dd69a;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Every section: centered, readable width, comfortable spacing */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+/* ---------- 1. Header ---------- */
+body > header {
+  display: flex;
+  flex-wrap: wrap;               /* button wraps under the text on a phone */
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+}
+
+body > header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4.5vw, 2.4rem);
+}
+
+body > header p {
+  max-width: 34rem;
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+#theme-toggle {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color 0.15s;
+}
+
+#theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+/* ---------- 2. About ---------- */
+#about {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  justify-items: start;
+}
+
+#about h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+#about img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+#about p {
+  max-width: 60ch;
+  margin: 0 0 1rem;
+}
+
+@media (min-width: 700px) {
+  #about {
+    grid-template-columns: 220px 1fr;   /* photo left, text right */
+    column-gap: 2.5rem;
+  }
+}
+
+/* ---------- 4. Projects ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--gap);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--border);
+}
+
+.project-card h3 {
+  margin: 1.25rem 1.25rem 0.5rem;
+  font-size: 1.25rem;
+}
+
+.project-card p {
+  margin: 0 1.25rem 1rem;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 1.25rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.2rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.card-footer a {
+  font-weight: 600;
+}
+
+.like-btn {
+  font: inherit;
+  cursor: pointer;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.like-btn:hover {
+  border-color: var(--accent);
+}
+
+.like-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+/* ---------- 5. Contact ---------- */
+#contact form {
+  max-width: 560px;
+}
+
+.field {
+  margin-bottom: 1.1rem;
+}
+
+#contact label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+#contact input,
+#contact textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+#contact input[aria-invalid="true"],
+#contact textarea[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.error {
+  min-height: 1.2em;
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--error);
+}
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+#form-status {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.status-success { color: var(--success); }
+.status-error { color: var(--error); }
+
+@media (prefers-reduced-motion: reduce) {
+  #theme-toggle {
+    transition: none;
+  }
+}
