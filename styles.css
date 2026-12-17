@@ -293,3 +293,25 @@ body > header p {
     transition: none;
   }
 }
+/* ---------- 3. Skills ---------- */
+#skills h3 {
+  margin: 1.5rem 0 0.6rem;
+  font-size: 1.1rem;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.95rem;
+}
