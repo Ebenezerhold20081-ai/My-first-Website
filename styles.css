@@ -294,24 +294,94 @@ body > header p {
   }
 }
 /* ---------- 3. Skills ---------- */
-#skills h3 {
-  margin: 1.5rem 0 0.6rem;
-  font-size: 1.1rem;
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
 }
 
-.skill-list {
+.skill-card {
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.skill-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.2rem;
+}
+
+.skill-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.skill-name {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.skill-category {
+  margin: 0 0 0.7rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.skill-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.skill-fill {
+  display: block;
+  width: var(--level);
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.skill-level {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+/* ---------- Navigation ---------- */
+.site-nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.skill-list li {
-  padding: 0.25rem 0.9rem;
-  border: 1px solid var(--border);
+.site-nav a {
+  display: block;
+  padding: 0.4rem 0.9rem;
   border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
   background: var(--surface);
-  font-size: 0.95rem;
+}
+
+/* Highlights the page you're on */
+.site-nav a[aria-current="page"] {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+/* On phones, the nav drops to its own row under the name */
+@media (max-width: 699px) {
+  .site-nav {
+    order: 3;
+    width: 100%;
+  }
 }

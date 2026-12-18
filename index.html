@@ -10,13 +10,21 @@
 <body>
 
   <header>
-    <div>
-      <h1>Hi I'm Ebenezer Asante Agyemang Holdbrooke</h1>
-      <p>Frontend developer who loves clean, simple design.</p>
-    </div>
-    <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
-  </header>
+  <div>
+    <h1>Ebenezer Asante Agyemang Holdbrooke</h1>
+    <p>Frontend developer who loves clean, simple design.</p>
+  </div>
 
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <button id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">🌙</button>
+</header>
        <main>
          <section id="about">
       <h2>About Me</h2>
@@ -37,97 +45,14 @@
     </section>
            <section id="skills" aria-labelledby="skills-title">
   <h2 id="skills-title">Skills</h2>
-  <div id="skills-list"></div>
+<div id="skills-list" class="skills-grid"></div>
   <noscript><p>Turn on JavaScript to see my skills list.</p></noscript>
 </section>
     
 
-<section id="projects" aria-labelledby="projects-title">
-  <h2 id="projects-title">Projects</h2>
 
-  <div class="project-grid">
 
-    <article class="project-card">
-      <img src="https://i.ytimg.com/vi/RcmlTPtnPe0/sddefault.jpg" alt="Water tank with an ultrasonic sensor wired to an ESP8266 board" width="600" height="400" loading="lazy">
-      <h3>Smart Water Tank Monitor</h3>
-      <p>Measures how full a household water tank is and shows the level on a display, so families know when to pump or save water.</p>
-      <ul class="tags">
-        <li>Arduino C++</li>
-        <li>ESP8266</li>
-        <li>Ultrasonic sensor</li>
-      </ul>
-      <div class="card-footer">
-        <a href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener">Simulate on Tinkercad</a>
-        <button class="like-btn" type="button" data-id="water-tank" aria-pressed="false">
-          <span aria-hidden="true">♡</span> Like <span class="like-count" aria-live="polite">0</span>
-        </button>
-      </div>
-    </article>
 
-    <article class="project-card">
-      <img src="file:///C:/Users/HP/Desktop/vs%20code/campus-navigator.svg" alt="Simplified campus map with a walking route" width="600" height="400" loading="lazy">
-      <h3>KNUST Campus Navigator</h3>
-      <p>A mobile-friendly web page that helps new students find lecture halls and the library, with walking times between them.</p>
-      <ul class="tags">
-        <li>HTML</li>
-        <li>CSS</li>
-        <li>JavaScript</li>
-      </ul>
-      <div class="card-footer">
-        <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Map data</a>
-        <button class="like-btn" type="button" data-id="campus-nav" aria-pressed="false">
-          <span aria-hidden="true">♡</span> Like <span class="like-count" aria-live="polite">0</span>
-        </button>
-      </div>
-    </article>
-
-    <article class="project-card">
-      <img src="Power outage.svg" alt="Bar chart of power outages per weekday" width="600" height="400" loading="lazy">
-      <h3>Hostel Power Outage Survey</h3>
-      <p>A survey of 120 students on how power cuts affect their studies, with charts and three backup power suggestions.</p>
-      <ul class="tags">
-        <li>Data analysis</li>
-        <li>Excel</li>
-        <li>Report writing</li>
-      </ul>
-      <div class="card-footer">
-        <a href="https://coe.knust.edu.gh/faculties-and-departments" target="_blank" rel="noopener">KNUST Engineering</a>
-        <button class="like-btn" type="button" data-id="outage-survey" aria-pressed="false">
-          <span aria-hidden="true">♡</span> Like <span class="like-count" aria-live="polite">0</span>
-        </button>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<section id="contact" aria-labelledby="contact-title">
-  <h2 id="contact-title">Contact</h2>
-  <p>Have a question or want to work together? Send me a message.</p>
-
-  <form id="contact-form" novalidate>
-    <div class="field">
-      <label for="name">Name</label>
-      <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
-      <p class="error" id="name-error"></p>
-    </div>
-
-    <div class="field">
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
-      <p class="error" id="email-error"></p>
-    </div>
-
-    <div class="field">
-      <label for="message">Message</label>
-      <textarea id="message" name="message" rows="5" aria-describedby="message-error" required></textarea>
-      <p class="error" id="message-error"></p>
-    </div>
-
-    <button type="submit" class="btn">Send message</button>
-    <p id="form-status" role="status"></p>
-  </form>
-</section>
 
 
       </main>

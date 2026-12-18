@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Ebenezer Holdbrooke</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header>
+  <div>
+    <h1>Ebenezer Asante Agyemang Holdbrooke</h1>
+    <p>Frontend developer who loves clean, simple design.</p>
+  </div>
+
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="contact.html" aria-current="page">Contact</a></li>
+    </ul>
+  </nav>
+
+  <button id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">🌙</button>
+</header>
+
+  <main>
+    <section id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Contact</h2>
+  <p>Have a question or want to work together? Send me a message.</p>
+
+  <form id="contact-form" novalidate>
+    <div class="field">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
+      <p class="error" id="name-error"></p>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+      <p class="error" id="email-error"></p>
+    </div>
+
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" aria-describedby="message-error" required></textarea>
+      <p class="error" id="message-error"></p>
+    </div>
+
+    <button type="submit" class="btn">Send message</button>
+    <p id="form-status" role="status"></p>
+  </form>
+</section>
+  </main>
+
+</body>
+</html>
