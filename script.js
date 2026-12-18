@@ -101,3 +101,60 @@ function setupLikes() {
 }
 
 setupLikes();
+// ---------- Contact form validation (contact page only) ----------
+function setupContactForm() {
+  const form = document.getElementById("contact-form");
+  if (!form) return;                      // this page has no form
+
+  const status = document.getElementById("form-status");
+
+  // Each rule returns an error message, or "" if the field is fine
+  const rules = {
+    name: (value) =>
+      value.trim().length < 2 ? "Enter your name (at least 2 characters)." : "",
+    email: (value) =>
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
+        ? ""
+        : "Enter a valid email, like name@example.com.",
+    message: (value) =>
+      value.trim().length < 10 ? "Write a message of at least 10 characters." : ""
+  };
+
+  // Check one field, show or clear its error, and return true if it's valid
+  function check(field) {
+    const message = rules[field.name](field.value);
+    document.getElementById(field.name + "-error").textContent = message;
+    field.setAttribute("aria-invalid", String(message !== ""));
+    return message === "";
+  }
+
+  // Check each field when the visitor leaves it
+  Object.keys(rules).forEach((name) => {
+    form.elements[name].addEventListener("blur", () => check(form.elements[name]));
+  });
+
+  // Check everything when the form is submitted
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();               // stop the page from reloading
+    status.textContent = "";
+    status.className = "";
+
+    const names = Object.keys(rules);
+    const results = names.map((name) => check(form.elements[name]));
+    const firstBad = names.find((name, i) => !results[i]);
+
+    if (firstBad) {
+      form.elements[firstBad].focus();    // jump to the first problem
+      status.textContent = "Please fix the highlighted fields and send again.";
+      status.className = "status-error";
+      return;
+    }
+
+    // Demo only: this does not send email yet (see the note below)
+    form.reset();
+    status.textContent = "Thanks! Your message was sent. I'll reply soon.";
+    status.className = "status-success";
+  });
+}
+
+setupContactForm();

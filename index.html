@@ -25,37 +25,74 @@
 
   <button id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">🌙</button>
 </header>
-       <main>
-         <section id="about">
-      <h2>About Me</h2>
+      <main>
 
-      <img src="images/WIN_20261205_16_29_22_Pro.jpg" alt="Portrait of Ebenezer Holdbrooke" width="200" height="200">
+  <!-- HERO -->
+  <section id="hero" class="hero" aria-labelledby="hero-title">
+    <img class="hero-photo" src="images/WIN_20261205_16_29_22_Pro.jpg" alt="Portrait of Ebenezer Holdbrooke" width="150" height="150">
 
+    <p class="status"><span class="dot" aria-hidden="true"></span> Accra, Ghana</p>
+
+    <h2 id="hero-title" class="hero-title">Hi, I'm <span class="accent">Ebenezer</span></h2>
+
+    <ul class="roles">
+      <li>Computer Engineering Student</li>
+      <li>Frontend Developer</li>
+      <li>Problem Solver</li>
+    </ul>
+
+    <p class="hero-text">
+      I build clean, simple websites and hardware projects that solve everyday problems,
+      and I'm learning something new every day.
+    </p>
+
+    <p class="hero-actions">
+      <a class="btn" href="projects.html">View my work →</a>
+      <a class="btn btn-outline" href="contact.html">Let's talk</a>
+    </p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-title">
+    <p class="eyebrow">About me</p>
+    <h2 id="about-title">Learn. Build. <span class="accent">Improve.</span></h2>
+
+    <p>
+      I'm a Computer Engineering student at KNUST in Kumasi, based in Accra, Ghana.
+      I enjoy turning ideas into simple, clean websites that work well on any device.
+    </p>
+    <p>
+      When I'm not coding, I like reading, exploring new tech and learning something new every day.
+    </p>
+
+    <div class="edu-card">
+      <span class="edu-icon" aria-hidden="true">🎓</span>
       <div>
-        <p>
-          Hi, I'm Ebenezer, a frontend developer based in Accra, Ghana.
-          I enjoy turning ideas into simple, clean websites that work
-          well on any device.
-        </p>
-        <p>
-          When I'm not coding, I like reading, exploring new tech
-          and learning something new every day.
-        </p>
+        <p><strong>Kwame Nkrumah University of Science and Technology</strong></p>
+        <p class="edu-sub">BSc Computer Engineering · In progress</p>
       </div>
-    </section>
-           <section id="skills" aria-labelledby="skills-title">
-  <h2 id="skills-title">Skills</h2>
-<div id="skills-list" class="skills-grid"></div>
-  <noscript><p>Turn on JavaScript to see my skills list.</p></noscript>
-</section>
+    </div>
+
     
 
+    <!-- Edit these numbers so they are true for you -->
+    <ul class="stats">
+      <li><strong>3</strong><span>Projects built</span></li>
+      <li><strong>8</strong><span>Skills listed</span></li>
+      <li><strong>1st</strong><span>Year at KNUST</span></li>
+      <li><strong>2026</strong><span>Portfolio started</span></li>
+    </ul>
+  </section>
 
+  <!-- SKILLS (unchanged) -->
+  <section id="skills" aria-labelledby="skills-title">
+    <p class="eyebrow">What I work with</p>
+    <h2 id="skills-title">Skills</h2>
+    <div id="skills-list" class="skills-grid"></div>
+    <noscript><p>Turn on JavaScript to see my skills list.</p></noscript>
+  </section>
 
-
-
-
-      </main>
+</main>
       
 </body>
 </html>
